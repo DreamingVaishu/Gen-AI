@@ -1,3 +1,9 @@
+
+'''
+this is a basic example of using the AutoGen framework with OpenRouter's GPT-4o model.
+It demonstrates how to set up an assistant agent that can respond to user prompts.
+'''
+
 from autogen_agentchat.agents import AssistantAgent
 from autogen_ext.models.openai import OpenAIChatCompletionClient
 import os
