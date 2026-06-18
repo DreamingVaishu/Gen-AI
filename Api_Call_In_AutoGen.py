@@ -4,6 +4,8 @@ this is a basic example of using the AutoGen framework with OpenRouter's GPT-4o 
 It demonstrates how to set up an assistant agent that can respond to user prompts.
 '''
 
+from urllib import response
+
 from autogen_agentchat.agents import AssistantAgent
 from autogen_ext.models.openai import OpenAIChatCompletionClient
 import os
@@ -35,9 +37,20 @@ Assistant = AssistantAgent(
 
 prompt = input("Enter your prompt: ")
 
-async def main():
-    response = await Assistant.run(task=prompt)
-    print(response.messages[0].content)
-    print(response.messages[1].content)
+# async def main():
+#     response = await Assistant.run(task=prompt)
+#     print(response.messages[0].content)
+#     print(response.messages[1].content)
 
-asyncio.run(main())
+while True:
+    prompt = input("Enter your prompt:")
+
+    async def main():
+        response = await Assistant.run(task=prompt)
+        print(response.messages[0].content)
+        print(response.messages[1].content)
+
+    if prompt.lower() == "exit":
+        break
+
+    asyncio.run(main())
